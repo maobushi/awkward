@@ -1,0 +1,14 @@
+name: Environment variables
+
+on: push
+
+jobs:
+    run:
+        runs-on: ubuntu-latest
+        env:
+            BRANCH: main #job-level environment variable set Branch = main
+        steps:
+          - run: echo "${BRANCH}"
+          - uses: actions/checkout@v5
+            with:
+                ref: ${{ env.BRANCH }}
